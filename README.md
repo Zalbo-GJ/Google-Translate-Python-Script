@@ -1,28 +1,38 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
+  <img src="docs/hero-light.svg" alt="Google Docs Translator: Translate a Google Doc from English to Amharic and write the translation back into the same doc." width="100%">
+</picture>
 
-# Google Docs Translator
+<p align="center">
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_start-30363d?style=for-the-badge" alt="Quick start"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Google_Docs_API-4285F4?style=flat-square&logo=googledocs&logoColor=white" alt="Google Docs API">
+</p>
 
-**Translate a Google Doc from English to Amharic and write the translation back into the same doc.**
+<table>
+  <tr>
+    <td width="50%" valign="top">📄&nbsp; Reads the document paragraph by paragraph</td>
+    <td width="50%" valign="top">🌐&nbsp; Translates English to Amharic (<code>en</code> to <code>am</code>); change <code>target</code> for other languages</td>
+  </tr>
+</table>
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Google_Docs_API-4285F4?style=flat-square&logo=googledocs&logoColor=white" alt="Google Docs API">
+<details>
+<summary><b>🧭 How it works</b></summary>
 
-</div>
+```mermaid
+flowchart LR
+  S[translate.py] -->|service account| D[Google Docs API]
+  D -->|paragraphs| S
+  S -->|en → am| T[Translate API<br/>RapidAPI]
+  S -->|batchUpdate| D
+```
 
-<br>
+</details>
 
-<p align="center"><img src="docs/banner.png" alt="Banner with a code excerpt from translate.py" width="900"></p>
+<a id="-quick-start"></a>
 
-## About
-
-A Python script that reads a Google Doc through the Google Docs API using a service account. It sends each paragraph to a translation API (Google Translate through RapidAPI) and adds the translated text at the end of the document with a `batchUpdate` request.
-
-## Features
-
-- Reads the document paragraph by paragraph
-- Translates English to Amharic (`en` to `am`); change `target` for other languages
-- Writes the translation back into the same Google Doc
-
-## Run it locally
+<details>
+<summary><b>🚀 Quick start</b></summary>
 
 1. Create a Google Cloud service account, download its JSON key, and share your Google Doc with the service account's e-mail.
 2. Get a RapidAPI key for the Google Translate API.
@@ -43,7 +53,10 @@ RAPIDAPI_KEY=your_rapidapi_key
 python translate.py
 ```
 
-## Tech stack
+</details>
+
+<details>
+<summary><b>🧰 Tech stack</b></summary>
 
 | Layer | Tools |
 | --- | --- |
@@ -52,6 +65,6 @@ python translate.py
 | Translation | Google Translate API via RapidAPI |
 | Config | python-dotenv |
 
----
+</details>
 
-<sub>Built by <a href="https://github.com/Zalbo-GJ">Zalbo</a>.</sub>
+<p align="right"><sub>Made by <a href="https://github.com/Zalbo-GJ">Zalbo</a> · more projects on my profile</sub></p>
